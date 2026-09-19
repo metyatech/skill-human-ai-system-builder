@@ -73,6 +73,5 @@ This repository is published as a GitHub-hosted skill. Update `SKILL.md`, refere
 ## Related documents
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
 - [CHANGELOG.md](CHANGELOG.md)
 - [LICENSE](LICENSE)
