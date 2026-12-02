@@ -1,16 +1,11 @@
 # Core principles
 
-Use these principles for every human and AI collaborative system:
+Apply these principles when they fit the system and the requested scope:
 
-- Keep one canonical source of truth.
-- Make the AI surface machine-readable and diff-friendly.
-- Make the human surface match the real work.
-- Reuse an existing GUI when it is already the most truthful place to validate layout or constraints.
-- Show validation in the human primary work surface whenever practical.
-- Prefer diagnostics inside the same active human GUI, using inline markers or anchored detail before separate windows.
-- Keep synchronization explicit.
-- Detect conflicts before applying cross-surface changes.
-- Separate generated artifacts from canonical data.
-- Keep the human startup path low-friction.
-
-These principles are universal guidance for this skill, not personal preferences.
+- When multiple representations or writers share mutable data, identify one canonical source of truth.
+- Prefer machine-readable, diff-friendly data for AI edits when it fits the workflow.
+- Match the human surface to the real work. Reuse an existing GUI when it truthfully represents layout or other constraints the human must validate.
+- Place validation and diagnostics in the active human work surface when practical and useful.
+- Make synchronization and stale-write handling explicit only when shared mutable data can be changed through multiple writers or surfaces.
+- Keep generated outputs separate from canonical data when outputs are generated.
+- Choose a human entrypoint that fits the real workflow; do not add a launcher by default.

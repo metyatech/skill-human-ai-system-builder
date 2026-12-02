@@ -1,22 +1,12 @@
 # Validation and launch
 
-Validation should appear where the human is already working whenever practical.
+Choose validation layers that catch distinct risks in the requested workflow. Do not require live, save-time, build-time, and commit-time checks as a bundle. Prefer useful feedback in the active human work surface when practical; use other locations when they fit the actual task.
 
-Validation layers:
+Add a validation point only when it prevents or detects a relevant failure, for example:
 
-- live diagnostics in the primary human work surface
-- live diagnostics should stay in the same active GUI surface when that surface can host inline, anchored, or in-document feedback
-- save-time validation before apply
-- build-time validation before artifact generation
-- commit-time validation in the repository
+- while editing, when immediate feedback materially helps;
+- before saving or applying changes, when invalid changes must not be accepted;
+- during generation or build, when outputs need validation;
+- before commit, when repository changes need a distinct gate.
 
-Human launch defaults:
-
-- prefer launcher or double-click flows for routine work
-- keep CLI behind the scenes when the human does not benefit from it
-- if new-item creation cannot start from a document directly, provide a launcher or shortcut
-
-AI launch defaults:
-
-- agent request triggers direct work on the canonical store
-- avoid requiring AI to operate through the human GUI unless the task is inherently visual
+Choose the simplest launch entrypoint that fits the human workflow. Keep the existing editor, command, or application when it works. Add a launcher or double-click flow only when it solves a concrete workflow need. AI can work through its normal request and editing surface unless the task is inherently visual.

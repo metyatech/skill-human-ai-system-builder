@@ -1,13 +1,8 @@
 # Domain heuristic: structured documents
 
-Treat syllabus, forms, spreadsheet-backed documents, and layout-sensitive records as `structured-document` systems.
+Use this guidance for syllabi, forms, spreadsheet-backed documents, and layout-sensitive records when it applies to the request. Do not assume every such task needs a new data store, GUI, validation layer, or generated output.
 
-Prefer this bias:
-
-- canonical store: text-based structured data
-- human surface: existing document or spreadsheet GUI
-- ai surface: canonical files
-- validation: live in the human editing surface
-- generated artifacts: separate output directory
-
-Choose `native-gui-reuse` unless there is a strong management workflow that clearly requires `hybrid-gui`.
+- Reuse the existing document or spreadsheet application when people must edit or validate layout-sensitive details there.
+- Choose a separate structured canonical store only when multiple representations, writers, or persistence needs make it materially useful.
+- Keep generated files separate from canonical data only when the system generates them.
+- Select `native-gui-reuse` only when that existing application is the truthful human editing or validation surface. Add a custom or hybrid surface only for a distinct workflow need.

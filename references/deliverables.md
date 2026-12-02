@@ -1,15 +1,5 @@
 # Deliverables
 
-Unless the user explicitly narrows scope, produce these deliverables:
+Match deliverables to the request and the decisions that materially affect it. A short design summary is sufficient for simple work. A project contract, GUI pattern, scaffold layout, implementation plan, and acceptance criteria are optional; include each only when requested or useful for the actual scope.
 
-- architecture summary
-- pattern choice and rationale
-- project contract
-- repository or module layout
-- synchronization and conflict policy
-- validation strategy
-- launch flow
-- implementation sequence
-- acceptance criteria
-
-For implementation requests, continue from design into scaffold and code changes when the remaining unknowns are not architecturally material.
+When a contract is useful, include only relevant sections. Do not add scaffolding, implementation work, or features beyond what the user requested. For implementation requests, continue from design into code only to the extent requested and when remaining unknowns do not block that work.

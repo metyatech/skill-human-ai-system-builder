@@ -1,29 +1,11 @@
 # Sync and conflict
 
-Always specify these points:
+Synchronization decisions apply only when humans, AI agents, or multiple surfaces can modify the same mutable data. With one writer and one surface, use the existing direct workflow; do not add a sync service, refresh protocol, or conflict machinery.
 
-- source of truth
-- human edit trigger
-- AI edit trigger
-- refresh direction
-- stale-state detection
-- conflict resolution owner
+For shared mutable data, define only what the workflow needs:
 
-Default policy:
-
-- detect conflicts before applying a cross-surface change
-- never silently overwrite human work with AI work or the reverse
-- keep generated artifacts disposable
-- update canonical data first, then regenerate projections
-
-Typical sync choices:
-
-- human save applies to canonical store
-- AI edits canonical store directly
-- human surface refresh pulls from canonical store
-
-Good conflict detectors:
-
-- base hash of canonical content
-- editor version marker
-- last-applied revision id
+- Identify one canonical source of truth.
+- Specify when each writer's changes reach that source and when other surfaces refresh, if applicable.
+- Detect stale state before applying a change based on an older version. A base hash, editor version, or revision identifier can help when appropriate.
+- Resolve conflicts without silently overwriting either human or AI work. Make the resolution owner or process explicit when it affects the workflow.
+- Regenerate projections or generated outputs only when they exist and are derived from canonical data.

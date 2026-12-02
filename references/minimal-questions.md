@@ -1,24 +1,12 @@
 # Minimal questions
 
-Do not ask broad discovery questions when the architecture can be inferred safely.
+Ask a question only when an unresolved answer materially changes architecture, safety, cost, or the human workflow. Keep it to one narrow question about the decision that matters. Otherwise state a reasonable assumption and proceed at the requested scope.
 
-Only ask when the answer materially changes:
+Examples of material questions include:
 
-- canonical store choice
-- GUI pattern choice
-- conflict ownership
-- generated artifact expectations
-- deployment boundary
+- Which source must be authoritative when different surfaces can edit the same data?
+- Must people validate layout in an existing document or spreadsheet application?
+- Does the human workflow need a separate management surface?
+- Is a particular persistence or deployment boundary required?
 
-Good minimal questions are narrow and architectural, for example:
-
-- Is the existing office document itself the place where humans must verify layout constraints?
-- Does the human need a dashboard separate from the editing surface?
-- Is the canonical data expected to be Git-reviewed text?
-
-If the request is clearly a structured-document workflow jointly managed by humans and AI, prefer:
-
-- canonical store: text-based structured data
-- human surface: existing office GUI
-- validation: live in that GUI
-- outputs: generated separately
+Do not ask about a decision that is outside the request or can be safely inferred.

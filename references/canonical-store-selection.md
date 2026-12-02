@@ -1,23 +1,11 @@
 # Canonical store selection
 
-Choose one canonical store and keep every other surface as a projection, adapter, or generated artifact.
+Choose and document a canonical store when multiple representations, writers, or persistence boundaries make it necessary to keep data consistent. If a task has one surface and no shared mutable state, keep the existing storage approach and do not force a separate store decision.
 
-Prefer text-first structured data when:
+When a choice is in scope, consider:
 
-- AI must read and write directly
-- version control and diff review matter
-- generated artifacts can be derived from the source
+- Text-first structured data when direct AI edits, version-control review, or generated outputs make it a good fit.
+- A database when records, querying, permissions, or state transitions dominate the human workflow.
+- An existing office format when it is itself the required source of truth or an unavoidable external constraint; otherwise treat it as an editing surface or generated output as appropriate.
 
-Prefer a database when:
-
-- multiple records, state transitions, permissions, or querying dominate
-- the human workflow is operational rather than document-centric
-- the system naturally lives behind an application boundary
-
-Prefer existing binary office formats only as human editing surfaces, not as canonical stores, unless there is a strong, unavoidable external constraint.
-
-Default mapping:
-
-- AI surface: canonical store
-- human surface: native GUI or custom GUI
-- generated artifacts: derived outputs only
+Map the AI surface, human surface, and any generated outputs to the chosen source only where those surfaces or outputs exist. Do not invent projections or generated artifacts.

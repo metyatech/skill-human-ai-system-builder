@@ -1,27 +1,11 @@
 # GUI selection
 
-Choose the human GUI pattern with this order of evaluation:
+Choose a GUI pattern only when the human-facing interface is a material design decision. If the request can use the existing human surface, keep it; do not introduce a GUI or select a pattern just to complete a checklist.
 
-1. Is there an existing application that already shows the real constraints the human must care about?
-2. Is the system primarily about editing content, or primarily about managing records and workflow?
-3. Does the human need a launcher, dashboard, status view, or conflict resolver separate from the editing surface?
+When a choice is needed, assess the human's actual editing and review workflow:
 
-Choose `native-gui-reuse` when:
+- Choose `native-gui-reuse` when an existing application is the truthful place to edit or validate important constraints such as layout, wrapping, print, or spreadsheet behavior.
+- Choose `custom-gui` when the task centers on search, filtering, approvals, records, or workflow and no existing application is a natural human surface.
+- Choose `hybrid-gui` when both an existing editing surface and a separate management view serve distinct, material needs.
 
-- layout, wrapping, print, or spreadsheet constraints matter in the native tool
-- the user already works naturally in that tool
-- the native tool is effectively part of validation
-- diagnostics can live inside that same tool instead of a detached window
-
-Choose `custom-gui` when:
-
-- search, filtering, approval, state, and workflow dominate
-- no existing GUI is a natural editing truth
-- a unified web or desktop UI makes the work clearer
-
-Choose `hybrid-gui` when:
-
-- management and editing are both important
-- the best editing surface is an existing tool
-- the best overview surface is a custom launcher or dashboard
-- field-level diagnostics still belong in the editing surface, while status and conflicts can live in the launcher
+Do not add a dashboard, launcher, or conflict resolver unless the workflow needs it. The optional pattern references are [native GUI reuse](pattern-native-gui-reuse.md), [custom GUI](pattern-custom-gui.md), and [hybrid GUI](pattern-hybrid-gui.md).

@@ -1,6 +1,6 @@
 # skill-human-ai-system-builder
 
-Agent skill for designing systems that humans and AI agents can both manage. It turns short requests into an explicit architecture covering the canonical data store, human GUI, AI editing surface, synchronization, conflict handling, validation, diagnostics delivery, generated artifacts, and startup flow.
+Agent skill for designing and implementing systems that humans and AI agents both operate, edit, or maintain when architecture boundaries materially affect the outcome, safety, cost, or human workflow. It adapts the design depth to the request: simple single-surface work can use the existing approach without a contract, extra GUI, synchronization policy, launcher, or full deliverable set.
 
 ## Supported environments
 
@@ -27,24 +27,18 @@ npx skills add metyatech/skill-human-ai-system-builder --yes --global
 $human-ai-system-builder
 ```
 
-## What it decides
+## Design approach
 
-- canonical data store
-- human GUI reuse vs custom GUI
-- AI editing surface
-- sync and conflict policy
-- validation timing and location
-- same-surface diagnostics strategy
-- generated artifacts
-- human startup path
+The skill first checks whether architecture choices materially affect the requested outcome. It then addresses only relevant boundaries, including shared mutable data, human interface choices, validation, generated outputs, and launch flow. When multiple writers or surfaces can edit the same data, it calls for one canonical source and stale/conflict handling that never silently overwrites work.
 
-## Included design assets
+## Optional design assets
 
-- `project-contract` template and JSON schema
-- GUI selection guidance
-- reusable pattern references for `native-gui-reuse`, `custom-gui`, and `hybrid-gui`
-- example contracts under `assets/templates/`
-- guidance for canonical store, sync/conflict, validation/launch, and minimal architectural questions
+- Minimal project-contract starter and JSON schema, for requested or useful contracts
+- GUI selection guidance and optional native, custom, and hybrid pattern references
+- Optional example contracts under `assets/templates/`
+- Conditional guidance for canonical stores, synchronization and conflicts, validation and launch, and architectural questions
+
+These assets support relevant decisions; they are not a required artifact bundle.
 
 ## Development
 
@@ -68,7 +62,7 @@ compose-agentsmd
 
 ## Release and publish
 
-This repository is published as a GitHub-hosted skill. Update `SKILL.md`, references, and assets together, run verification, then commit, push, and tag the release when appropriate.
+This repository is published as a GitHub-hosted skill. Update `SKILL.md`, relevant references, and assets together, run verification, then follow the applicable release process.
 
 ## Related documents
 

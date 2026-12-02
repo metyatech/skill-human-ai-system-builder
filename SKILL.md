@@ -1,94 +1,36 @@
 ---
 name: human-ai-system-builder
-description: Design and build systems that humans and AI agents can both manage. Use when a request says a system must be operated, edited, or maintained by both humans and AI, especially when the request is short and Codex must infer the canonical data store, human GUI, AI editing surface, synchronization flow, conflict policy, validation surfaces, diagnostics delivery, generated artifacts, and startup path.
+description: Design or implement systems that humans and AI agents both operate, edit, or maintain when architecture boundaries materially affect the outcome, safety, cost, or human workflow.
 ---
 
 # Human/AI system builder
 
-The agent MUST build a `project-contract` before implementation.
-Start from [references/project-contract.md](references/project-contract.md)
-and [assets/project-contract.template.yaml](assets/project-contract.template.yaml).
-
-The agent MUST make every decision below explicit:
-
-- Actors.
-- Canonical store.
-- Human surface.
-- AI surface.
-- Sync direction and trigger.
-- Conflict detection and resolution.
-- Validation timing and location.
-- Generated artifacts.
-- Human startup flow.
-
-The agent MUST use [references/gui-selection.md](references/gui-selection.md)
-to choose one of these patterns:
-
-- [references/pattern-native-gui-reuse.md](references/pattern-native-gui-reuse.md)
-- [references/pattern-custom-gui.md](references/pattern-custom-gui.md)
-- [references/pattern-hybrid-gui.md](references/pattern-hybrid-gui.md)
-
-For core architecture choices, the agent MUST also use:
-
-- [references/canonical-store-selection.md](references/canonical-store-selection.md)
-- [references/sync-and-conflict.md](references/sync-and-conflict.md)
-- [references/validation-and-launch.md](references/validation-and-launch.md)
-- [references/minimal-questions.md](references/minimal-questions.md)
-- [references/deliverables.md](references/deliverables.md)
-
-For document, form, spreadsheet, and layout-sensitive systems, the
-agent MUST also read
-[references/domain-structured-docs.md](references/domain-structured-docs.md).
+Use this skill when a system is shared between human and AI operators and its architecture needs deliberate design. Match the depth of design to the request. Do not turn a simple task on one surface into a system-design exercise.
 
 ## Workflow
 
-1. Classify the domain and the primary constraints.
-2. Draft the `project-contract`.
-3. Choose the human GUI pattern.
-4. Decide the canonical store and AI editing surface.
-5. Specify sync, conflict, validation, artifacts, and launch flow.
-6. Ask only the irreducible questions that materially change
-   architecture.
-7. Choose or adapt the nearest reusable template under
-   [assets/templates](assets/templates).
-8. Produce the architecture summary, chosen pattern, contract,
-   scaffold plan, and implementation sequence.
+1. Understand the goal, actors, requested scope, and actual constraints.
+2. Decide whether architecture choices materially affect the outcome, safety, cost, or human workflow.
+   - If not, use the simplest suitable existing approach. Do not add a contract or extra surfaces.
+   - If so, identify only the relevant architecture boundaries.
+3. If multiple writers or surfaces can change the same mutable data, choose one canonical source and define the needed stale-state and conflict handling. Never silently overwrite either party's work. If they cannot, do not invent synchronization or conflict machinery.
+4. Decide whether a human GUI choice is material. If it is, select native reuse, custom, or hybrid from the real workflow using [references/gui-selection.md](references/gui-selection.md). Otherwise keep the existing surface and do not create a GUI.
+5. Add only distinct validation, output, and launch decisions required by the actual workflow. Consult [references/validation-and-launch.md](references/validation-and-launch.md) and other references only when relevant.
+6. Create a project contract or other artifact only when requested or materially useful. Include only relevant sections. Otherwise provide a concise design summary.
+7. Ask one narrow question only if a material architecture choice remains unresolved. Otherwise state a reasonable assumption and proceed at the requested scope.
+8. For implementation requests, produce only the implementation steps or code requested. Do not add scaffolding or features because an example exists.
 
-## Design rules
+## Conditional principles
 
-- The agent MUST keep one canonical source of truth.
-- The agent MUST prefer machine-readable, diff-friendly canonical
-  data for AI.
-- The agent MUST prefer the most natural human GUI for the job,
-  even when it is an existing application.
-- The agent MUST reuse an existing GUI when that GUI is the truth
-  for layout, wrapping, print, or visual constraints.
-- The agent MUST show validation in the human primary work
-  surface whenever practical.
-- The agent MUST prefer diagnostics in the same active human GUI
-  via inline markers, anchored panels, or in-surface sheets before
-  introducing a separate diagnostics window.
-- The agent MUST separate generated artifacts from canonical data.
-- The agent MUST NOT rely on silent overwrites for human/AI
-  conflicts.
-- The agent MUST make the human launch path low-friction. The
-  agent MUST prefer launcher or double-click flows over CLI for
-  routine human work.
+- When multiple representations or writers share mutable data, identify a canonical source and protect changes from stale or conflicting writes.
+- Prefer machine-readable, diff-friendly data when it serves the AI workflow and fits the system.
+- Reuse the human's existing work surface when it truthfully represents the constraints they need to edit or validate.
+- Put validation and diagnostics in the active human work surface when practical and useful.
+- Separate generated outputs from canonical data when the system generates outputs.
+- Choose a launch entrypoint that fits the actual workflow; a launcher or double-click flow is not a universal default.
 
-## Outputs
+## References and assets
 
-The agent MUST produce these outputs unless the user explicitly
-narrows scope:
+Use only the references that apply to the decisions in scope. The [project contract guide](references/project-contract.md), [deliverables guide](references/deliverables.md), [GUI patterns](references/gui-selection.md), and [architecture references](references) are optional design aids.
 
-- Architecture summary.
-- `project-contract`.
-- Chosen GUI pattern and rationale.
-- Scaffold layout.
-- Implementation plan.
-- Acceptance criteria.
-
-The agent MUST use
-[assets/project-contract.schema.json](assets/project-contract.schema.json)
-when a machine-readable schema is needed. The agent SHOULD use the
-example contracts under [assets/templates](assets/templates) when
-the request is close to an existing pattern.
+Use [assets/project-contract.schema.json](assets/project-contract.schema.json) to validate a requested or useful machine-readable contract. Start from [assets/project-contract.template.yaml](assets/project-contract.template.yaml) when helpful; both are optional. The examples under [assets/templates](assets/templates) are optional patterns, not required starting points.
